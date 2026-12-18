@@ -4,7 +4,7 @@
 
 # The bundle is plain JavaScript, so build it on the native platform and only
 # copy it into the target platform's image.
-FROM --platform=$BUILDPLATFORM node:26-slim AS build
+FROM --platform=$BUILDPLATFORM node:26.15.1-slim AS build
 # Install and bundle inside a writable mount of the build context, so only the
 # bundle ends up in a layer.
 RUN --mount=type=bind,target=/repo,rw \
@@ -16,7 +16,7 @@ RUN --mount=type=bind,target=/repo,rw \
   && mkdir /out /data \
   && cp packages/tools/eventlog-server/build/main.js /out/main.js
 
-FROM node:26-slim
+FROM node:26.15.1-slim
 WORKDIR /app
 COPY --from=build /out/main.js ./main.js
 COPY --from=build --chown=node:node /data /data
